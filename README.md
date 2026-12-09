@@ -26,7 +26,7 @@ Lost or leaked token? Call `rotate_token`. Remove someone? Call `revoke_member`.
 
 ## Requirements
 
-- Node.js ≥ 22.18 and pnpm (npm works too)
+- Node.js 22.23+, 24.22+ or 26.12+ (what `cf` 1.0 supports) and pnpm (npm works too)
 - The `cf` CLI comes as a dev dependency: `pnpm exec cf …`, or `npx cf …`
 
 ## Local development
