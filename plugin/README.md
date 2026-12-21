@@ -18,7 +18,7 @@ From the xAI marketplace, once listed: open `/plugins` → **Marketplace**, find
 From source:
 
 ```bash
-grok plugin install lesentiel/kitchen#plugin --trust
+grok plugin install simoncrypta/kitchen#plugin --trust
 ```
 
 Plugins load their MCP servers only once trusted (see `grok plugin list`).
@@ -30,7 +30,7 @@ The plugin reads two environment variables:
 | Variable | Required | Default | Purpose |
 | --- | --- | --- | --- |
 | `KITCHEN_TOKEN` | after setup | *(empty)* | Your member token, sent as `Authorization: Bearer <token>` |
-| `KITCHEN_MCP_URL` | no | `https://kitchen.lesentiel.com/mcp` | Point the plugin at a self-hosted kitchen |
+| `KITCHEN_MCP_URL` | no | `https://kitchen.simoncrypta.dev/mcp` | Point the plugin at a self-hosted kitchen |
 
 Set them in your shell profile, then restart Grok:
 
@@ -50,14 +50,14 @@ Store the token as `KITCHEN_TOKEN`, restart Grok, and the full tool set appears:
 
 ### Self-hosting
 
-kitchen is open source (MIT). Deploy your own Worker and D1 database with the Deploy to Cloudflare button or `cf deploy`; see the [main README](https://github.com/lesentiel/kitchen#readme). Then set `KITCHEN_MCP_URL` to `https://<your-worker>/mcp`.
+kitchen is open source (MIT). Deploy your own Worker and D1 database with the Deploy to Cloudflare button or `cf deploy`; see the [main README](https://github.com/simoncrypta/kitchen#readme). Then set `KITCHEN_MCP_URL` to `https://<your-worker>/mcp`.
 
 ## Authentication and data
 
-- **Network endpoint**: only the kitchen MCP server, `https://kitchen.lesentiel.com/mcp` by default, or your own `KITCHEN_MCP_URL`.
+- **Network endpoint**: only the kitchen MCP server, `https://kitchen.simoncrypta.dev/mcp` by default, or your own `KITCHEN_MCP_URL`.
 - **Credential**: a kitchen member bearer token (`kit_…`, 256-bit random), read from `KITCHEN_TOKEN`. The server stores only its SHA-256 hash. Revoke a member with `revoke_member`, or replace your own token with `rotate_token`.
 - **Admin secret**: only needed once, to create a kitchen. It's passed as a tool argument, so it appears in that conversation.
-- **Data**: recipes, grocery items, notes, and member display names are stored in the server operator's Cloudflare D1 database, scoped per kitchen. The public instance at kitchen.lesentiel.com is operated by lesentiel.
+- **Data**: recipes, grocery items, notes, and member display names are stored in the server operator's Cloudflare D1 database, scoped per kitchen. The public instance at kitchen.simoncrypta.dev is operated by simoncrypta.
 - **No telemetry.** The plugin itself runs nothing locally.
 
 ## License

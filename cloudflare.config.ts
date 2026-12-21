@@ -16,10 +16,10 @@ export default defineConfig({
 			KITCHEN_ADMIN_SECRET: bindings.secret(),
 		},
 		// The intended production domain is only attached with
-		// `cf deploy --mode lesentiel`, so a self-hoster's plain `cf deploy` (or
+		// `cf deploy --mode simoncrypta`, so a self-hoster's plain `cf deploy` (or
 		// Deploy button) doesn't try to claim a zone it doesn't own. Self-hosters:
 		// add your own mode and domain here, or stay on workers.dev.
-		domains: mode === "lesentiel" ? ["kitchen.lesentiel.com"] : [],
+		domains: mode === "simoncrypta" ? ["kitchen.simoncrypta.dev"] : [],
 		observability: { enabled: true },
 	}),
 });

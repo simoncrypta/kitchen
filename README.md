@@ -8,7 +8,7 @@ A shared kitchen for your cooking assistants. kitchen is a small, self-hostable 
 
 Everything is an MCP tool. There's no web UI. Each member has their own revocable bearer token, and partners join with single-use invite codes.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/lesentiel/kitchen)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/simoncrypta/kitchen)
 
 > The button has not yet been verified with this project's `cloudflare.config.ts` (the project uses the new `cf` CLI rather than Wrangler). See [open questions](docs/DESIGN.md#open-questions). The manual `cf deploy` path below is the reference.
 
@@ -69,17 +69,17 @@ The schema is applied by the Worker on its first request (`src/migrate.ts`), usi
 
 ### Custom domain
 
-The intended production deployment is `https://kitchen.lesentiel.com/mcp`. That domain is attached only in the `lesentiel` mode:
+The intended production deployment is `https://kitchen.simoncrypta.dev/mcp`. That domain is attached only in the `simoncrypta` mode:
 
 ```bash
-pnpm run deploy:lesentiel                             # cf deploy --mode lesentiel
+pnpm run deploy:simoncrypta                           # cf deploy --mode simoncrypta
 ```
 
 For your own domain, edit the `domains` line in `cloudflare.config.ts`. The zone must be on the account you deploy to. A plain `pnpm run deploy` stays on `*.workers.dev`.
 
 ## Grok plugin
 
-`plugin/` is a Grok plugin: an MCP server config plus a skill that teaches Grok the setup flow and tools. Install it with `grok plugin install lesentiel/kitchen#plugin --trust`, then set `KITCHEN_TOKEN` (and `KITCHEN_MCP_URL` if you self-host). See [plugin/README.md](plugin/README.md). Validate changes with `grok plugin validate plugin`.
+`plugin/` is a Grok plugin: an MCP server config plus a skill that teaches Grok the setup flow and tools. Install it with `grok plugin install simoncrypta/kitchen#plugin --trust`, then set `KITCHEN_TOKEN` (and `KITCHEN_MCP_URL` if you self-host). See [plugin/README.md](plugin/README.md). Validate changes with `grok plugin validate plugin`.
 
 ## Connecting a bot
 

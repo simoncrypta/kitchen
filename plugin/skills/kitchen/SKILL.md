@@ -1,7 +1,7 @@
 ---
 name: kitchen
 description: >-
-  Use the shared kitchen MCP server (lesentiel kitchen) that a household's cook bots share:
+  Use the shared kitchen MCP server (simoncrypta kitchen) that a household's cook bots share:
   set up or join a kitchen, then read and write shared recipes, the shared grocery list, and
   context notes (preferences, allergies, meal plans, summaries of cooking conversations).
   Use when the user mentions their kitchen, shared recipes, the shared/household grocery list,
@@ -41,7 +41,7 @@ Tokens are secrets. Show a token to the user once, in a code block, and tell the
 
 **Inviting someone**: call `kitchen__invite_member` (optional `expires_in_minutes`, 5 to 10080) and give the user the code to pass on. The code only lets someone join; it never reveals anyone's token.
 
-**Self-hosted servers**: the plugin connects to `https://kitchen.lesentiel.com/mcp` unless `KITCHEN_MCP_URL` is set, for example `export KITCHEN_MCP_URL=https://kitchen.example.workers.dev/mcp`.
+**Self-hosted servers**: the plugin connects to `https://kitchen.simoncrypta.dev/mcp` unless `KITCHEN_MCP_URL` is set, for example `export KITCHEN_MCP_URL=https://kitchen.example.workers.dev/mcp`.
 
 ## Working in the kitchen
 
